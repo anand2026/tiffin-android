@@ -95,7 +95,7 @@ fun Tiffin(screen: Screen, actions: Presenter) {
                     Spacer(Modifier.height(20.dp))
                     Action("Try again", click = actions::retry)
                 }
-                screen.detail != null -> Detail(screen.detail!!, screen.paid, actions)
+                screen.detail != null -> Detail(screen.detail!!, screen.kitchens.indexOfFirst { it.id == screen.selected }, screen.paid, actions)
                 else -> KitchenList(screen, scroll, actions::open)
             }
         }
@@ -137,7 +137,7 @@ private fun KitchenList(screen: Screen, scroll: LazyListState, open: (String) ->
 }
 
 @Composable
-private fun ColumnScope.Detail(k: Kitchen, paid: Boolean, actions: Presenter) {
+private fun ColumnScope.Detail(k: Kitchen, indexInList: Int, paid: Boolean, actions: Presenter) {
     Link("‹  All kitchens", actions::back)
     Column(Modifier.weight(1f).verticalScroll(rememberScrollState()),
         verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -148,7 +148,7 @@ private fun ColumnScope.Detail(k: Kitchen, paid: Boolean, actions: Presenter) {
                 Label("${k.cuisine} · ★ ${k.rating}", 14, mint)
                 Label("₹${k.price} per tiffin", 15, gold, true)
             }
-            Thali(k.id.length, 76)
+            Thali(indexInList, 76)
         }
         Label("Weekly menu", 25, ink, true, true)
         val days = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
