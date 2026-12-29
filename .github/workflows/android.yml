@@ -6,42 +6,22 @@ on:
 permissions:
   contents: read
 jobs:
-  import:
-    if: github.repository == 'anand2026/tiffin-android' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: write
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Restore original development commits if staged
-        run: |
-          if test -f history.bundle; then
-            echo 'ace0ed0d3b6bc4dd721c0d14b593893be3fdc3f6286e9eb88d44ce6ebec133d2  history.bundle' | sha256sum -c -
-            git bundle verify history.bundle
-            git fetch ./history.bundle refs/heads/main
-            test "$(git rev-parse FETCH_HEAD)" = 521191d88613a78ff50301bf277d8d55d6a1f8e0
-            git config user.name 'github-actions[bot]'
-            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git merge --allow-unrelated-histories --no-commit FETCH_HEAD
-            git rm history.bundle
-            git commit -m 'Import Tiffin project with original development history'
-            git push origin HEAD:main
-          fi
   verify:
-    needs: import
     runs-on: ubuntu-latest
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: main
           persist-credentials: false
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '17'
+      - name: Install Android 13 system image in parallel
+        run: |
+          sudo chown "$(id -un)" /dev/kvm
+          test -w /dev/kvm
+          ( "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'emulator' 'system-images;android-33;google_apis;x86_64' > sdk.log 2>&1 && touch sdk.ready || touch sdk.failed ) </dev/null >/dev/null 2>&1 &
       - name: Build debug APK and run JVM tests
         run: ./gradlew assembleDebug testDebugUnitTest --console=plain
       - uses: actions/upload-artifact@v4
@@ -52,16 +32,21 @@ jobs:
       - name: Boot Android and verify trial access
         run: |
           export PATH="$ANDROID_HOME/emulator:$ANDROID_HOME/platform-tools:$ANDROID_HOME/cmdline-tools/latest/bin:$PATH"
-          sdkmanager 'emulator' 'system-images;android-33;google_apis;x86_64' >/dev/null
+          for i in {1..200}; do
+            if test -f sdk.ready || test -f sdk.failed; then break; fi
+            sleep 2
+          done
+          test -f sdk.ready || { tail -c 1000 sdk.log; exit 1; }
           echo no | avdmanager create avd -n TiffinTest -k 'system-images;android-33;google_apis;x86_64' -d pixel_4
-          sudo -E -g kvm "$ANDROID_HOME/emulator/emulator" -avd TiffinTest -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none > emulator.log 2>&1 &
-          trap 'tail -30 emulator.log; adb logcat -d -b crash | tail -80' ERR
+          "$ANDROID_HOME/emulator/emulator" -avd TiffinTest -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none > emulator.log 2>&1 &
+          trap 'tail -30 emulator.log; timeout 8 adb logcat -d -b crash | tail -80; timeout 6 adb exec-out screencap -p > failure.png; timeout 6 adb pull /sdcard/tiffin-window.xml .; timeout 10 adb pull /sdcard/tiffin-flow.mp4 .' ERR
           timeout 150 adb wait-for-device
           for i in {1..100}; do
             if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
             sleep 2
           done
           adb shell input keyevent 82
+          adb shell settings put system show_touches 1
           adb install app/build/outputs/apk/debug/app-debug.apk
           python3 verify-device.py
           python3 - <<'PY'
@@ -89,3 +74,5 @@ jobs:
             app/build/reports/androidTests/
             app/build/reports/tests/
             emulator.log
+            failure.png
+            tiffin-window.xml
