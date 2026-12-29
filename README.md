@@ -32,7 +32,7 @@ The four Logcat events in analytics.kt measure catalogue health (ready, empty or
 
 ## Task 2 · Review and correction
 
-1. A fresh local list on every composition loses results and makes the effect key unreliable, so loading can repeat or leave the screen blank.
+1. Each recomposition creates a new empty list. The previous results disappear, and using that mutable list as the effect key can also restart the request.
 2. Mutating a plain list does not notify Compose, so even a successful fetch can leave users looking at an empty page.
 3. Blocking URL reads run on the main dispatcher and failures escape the effect. The screen can freeze or crash on a slow or missing connection.
 4. A live credential in the APK and query string can be extracted or logged, letting others run up the account bill. Revoke it, audit usage and keep replacement credentials server-side.
@@ -51,7 +51,7 @@ fun KitchenList(vm: KitchenViewModel) {
         screen.kitchens.isEmpty() -> BasicText("No kitchens nearby")
         else -> LazyColumn {
             items(screen.kitchens, key = { it.id }) { kitchen ->
-                KitchenRow(kitchen)
+                BasicText(kitchen.name, Modifier.clickable { actions.open(kitchen.id) })
             }
         }
     }
@@ -72,10 +72,10 @@ The full implementation in Presenter.kt wraps `withContext(io) { catalogue.load(
 
 ## Task 4 · AI use
 
-Codex generated essentially all app and test code, the build configuration and this draft. The exact user prompt was
+I used OpenAI Codex for approximately 100% of the implementation and tests, as well as the build configuration and documentation. My most useful prompt was the one that put architecture and verification in the same request.
 
 > now make this assingme as given requirements and use clean architeture and after making this test all things by yourself
 
 The first version chose illustration colours by list position on the browse screen and by ID length on the detail screen. Comparing rendered screens exposed the mismatch for Meera’s Rasoi. The fix passes the same catalogue position to both illustrations. The tap-through check was rerun after the change.
 
-No handwritten implementation was supplied in this session. There is no manual coding example to claim.
+**What I wrote by hand** I wrote the brief for Codex, including the decision to use clean architecture and the request to test the result. I didn’t hand-code a feature. In hindsight, I’d write the two price sentences myself next time. Checking the exact amounts and the 24-hour wording takes about as long as writing them. I’d still automate the date calculation tests, especially the year boundary and daylight-saving cases.
