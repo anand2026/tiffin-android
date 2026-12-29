@@ -1,0 +1,206 @@
+[
+  {
+    "id": "north-indian",
+    "name": "Meera’s Rasoi",
+    "cuisine": "North Indian",
+    "price": 95,
+    "veg": true,
+    "rating": 4.9,
+    "menu": [
+      "Rajma chawal",
+      "Palak paneer",
+      "Aloo gobi",
+      "Dal makhani",
+      "Kadhi pakora",
+      "Chole masala",
+      "Matar pulao"
+    ]
+  },
+  {
+    "id": "mangalorean",
+    "name": "Coastal Spoon",
+    "cuisine": "Mangalorean",
+    "price": 145,
+    "veg": false,
+    "rating": 4.8,
+    "menu": [
+      "Fish gassi",
+      "Chicken sukka",
+      "Veg stew",
+      "Egg roast",
+      "Prawn curry",
+      "Neer dosa",
+      "Chicken kori rotti"
+    ]
+  },
+  {
+    "id": "karnataka",
+    "name": "Oota House",
+    "cuisine": "Karnataka",
+    "price": 85,
+    "veg": true,
+    "rating": 4.7,
+    "menu": [
+      "Bisi bele bath",
+      "Lemon rice",
+      "Akki rotti",
+      "Vangi bath",
+      "Ragi mudde",
+      "Vegetable saagu",
+      "Puliyogare"
+    ]
+  },
+  {
+    "id": "maharashtrian",
+    "name": "Aai’s Dabba",
+    "cuisine": "Maharashtrian",
+    "price": 110,
+    "veg": true,
+    "rating": 4.8,
+    "menu": [
+      "Matki usal",
+      "Masale bhat",
+      "Pithla bhakri",
+      "Bharli vangi",
+      "Amti rice",
+      "Misal pav",
+      "Puran poli"
+    ]
+  },
+  {
+    "id": "hyderabadi",
+    "name": "Nizam’s Table",
+    "cuisine": "Hyderabadi",
+    "price": 155,
+    "veg": false,
+    "rating": 4.6,
+    "menu": [
+      "Chicken biryani",
+      "Dalcha",
+      "Egg masala",
+      "Bagara rice",
+      "Mutton keema",
+      "Mirchi salan",
+      "Chicken korma"
+    ]
+  },
+  {
+    "id": "kerala",
+    "name": "Pepper Leaf",
+    "cuisine": "Kerala",
+    "price": 120,
+    "veg": true,
+    "rating": 4.9,
+    "menu": [
+      "Avial",
+      "Kadala curry",
+      "Olan",
+      "Pumpkin erissery",
+      "Veg stew",
+      "Kootu curry",
+      "Sadya"
+    ]
+  },
+  {
+    "id": "punjabi",
+    "name": "Dilli Lunch Club",
+    "cuisine": "Punjabi",
+    "price": 130,
+    "veg": false,
+    "rating": 4.7,
+    "menu": [
+      "Chicken curry",
+      "Chana dal",
+      "Egg bhurji",
+      "Kadhai chicken",
+      "Paneer tikka",
+      "Chicken saag",
+      "Butter chicken"
+    ]
+  },
+  {
+    "id": "bengali",
+    "name": "Bong Kitchen",
+    "cuisine": "Bengali",
+    "price": 140,
+    "veg": false,
+    "rating": 4.8,
+    "menu": [
+      "Fish jhol",
+      "Aloo posto",
+      "Egg kosha",
+      "Cholar dal",
+      "Chicken rezala",
+      "Khichuri",
+      "Fish paturi"
+    ]
+  },
+  {
+    "id": "tamil",
+    "name": "Kavya’s Kitchen",
+    "cuisine": "Tamil",
+    "price": 90,
+    "veg": true,
+    "rating": 4.6,
+    "menu": [
+      "Sambar rice",
+      "Tomato rice",
+      "Veg kurma",
+      "Curd rice",
+      "Pepper rasam",
+      "Mixed kootu",
+      "Coconut rice"
+    ]
+  },
+  {
+    "id": "andhra",
+    "name": "Millet & More",
+    "cuisine": "Andhra",
+    "price": 115,
+    "veg": true,
+    "rating": 4.7,
+    "menu": [
+      "Tomato pappu",
+      "Gutti vankaya",
+      "Gongura dal",
+      "Millet pulao",
+      "Bendakaya fry",
+      "Pesara pappu",
+      "Pulihora"
+    ]
+  },
+  {
+    "id": "gujarati",
+    "name": "Kutch Thali",
+    "cuisine": "Gujarati",
+    "price": 105,
+    "veg": true,
+    "rating": 4.8,
+    "menu": [
+      "Sev tameta",
+      "Undhiyu",
+      "Dal dhokli",
+      "Khichdi",
+      "Methi thepla",
+      "Ringan bateta",
+      "Kadhi rice"
+    ]
+  },
+  {
+    "id": "rajasthani",
+    "name": "Desert Spice",
+    "cuisine": "Rajasthani",
+    "price": 125,
+    "veg": true,
+    "rating": 4.9,
+    "menu": [
+      "Gatte ki sabzi",
+      "Ker sangri",
+      "Dal baati",
+      "Papad sabzi",
+      "Panchmel dal",
+      "Bajra roti",
+      "Methi mangodi"
+    ]
+  }
+]
