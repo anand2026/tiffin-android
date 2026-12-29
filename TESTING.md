@@ -8,9 +8,13 @@
 - Desktop Compose pointer events opened Meera’s Rasoi, opened the offer and purchased. Two new presenters loaded the paid account and showed the unlocked menu. The desktop preview is a sequence of rendered states. Small portrait and landscape layouts were also inspected.
 - Android Build Tools 35.0.0 AAPT2 compiled and linked the icon, manifest and kitchen asset with the package supplied for standalone resource linking. Python parsed the device script successfully.
 
-## Pending Android verification
+## Android verification
 
-Gradle and ADB could not bind local sockets in the build environment. Android Compose artifacts were absent from the cache and dependency downloads were unavailable. No APK, device recording, Android instrumentation result or Android process-death result was produced.
+Android Studio built and installed the debug app on a Pixel 9 Pro XL emulator running Android 16 (API 36). The connected TiffinFlowTest passed on 30 December 2026. It recreated the activity during the first two launches, opened the automatic offer on launch three, recreated and dismissed it, opened Meera’s Rasoi, subscribed and bought the simulated trial. Palak paneer remained visible after recreation. A new activity showed PLUS ACTIVE and the full menu without a paywall or Subscribe button.
+
+Logcat showed THIRD_LAUNCH and SUBSCRIBE as distinct triggers and a single PURCHASE_SAVED event. The universal debug APK passed signature and alignment checks. Its kitchen asset matched the source byte for byte. The emulator used the ARM64 debug build. Activity recreation and the separate JVM restart check do not exercise an Android OS process kill or force-stop. Those checks are described below.
+
+## Reproduction and additional checks
 
 Use an isolated test emulator with USB debugging enabled and adb on PATH. The instrumentation test resets the demo membership. Run it separately from the recording on a fresh installation.
 
