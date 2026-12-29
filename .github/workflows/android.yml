@@ -37,10 +37,24 @@ jobs:
             sleep 2
           done
           test -f sdk.ready || { tail -c 1000 sdk.log; exit 1; }
+          export ANDROID_USER_HOME="$HOME/.android"
+          export ANDROID_AVD_HOME="$ANDROID_USER_HOME/avd"
+          mkdir -p "$ANDROID_AVD_HOME"
           echo no | avdmanager create avd -n TiffinTest -k 'system-images;android-33;google_apis;x86_64' -d pixel_4
+          device_ini=$(find "$HOME" "$RUNNER_TEMP" -name 'TiffinTest.ini' -print -quit 2>/dev/null | head -1 || true)
+          if test -n "$device_ini"; then export ANDROID_AVD_HOME=$(dirname "$device_ini"); fi
+          emulator -list-avds
+          test -f "$ANDROID_AVD_HOME/TiffinTest.ini"
+          adb start-server
           "$ANDROID_HOME/emulator/emulator" -avd TiffinTest -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none > emulator.log 2>&1 &
           trap 'tail -30 emulator.log; timeout 8 adb logcat -d -b crash | tail -80; timeout 6 adb exec-out screencap -p > failure.png; timeout 6 adb pull /sdcard/tiffin-window.xml .; timeout 10 adb pull /sdcard/tiffin-flow.mp4 .' ERR
-          timeout 150 adb wait-for-device
+          emulator_pid=$!
+          for i in {1..90}; do
+            kill -0 "$emulator_pid"
+            if adb devices | grep -q '^emulator-'; then break; fi
+            sleep 1
+          done
+          timeout 90 adb wait-for-device
           for i in {1..100}; do
             if adb shell getprop sys.boot_completed | grep -q 1; then break; fi
             sleep 2
