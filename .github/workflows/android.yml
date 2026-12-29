@@ -45,8 +45,13 @@ jobs:
           if test -n "$device_ini"; then export ANDROID_AVD_HOME=$(dirname "$device_ini"); fi
           emulator -list-avds
           test -f "$ANDROID_AVD_HOME/TiffinTest.ini"
+          # The Pixel profile defaults to a 6 GB data partition. Keep the test device small.
+          config="$ANDROID_AVD_HOME/TiffinTest.avd/config.ini"
+          sed -i -E '/^(disk.dataPartition.size|sdcard.size|hw.sdCard) *=/d' "$config"
+          printf '%s\n' 'disk.dataPartition.size=1536M' 'hw.sdCard=no' >> "$config"
+          df -h "$ANDROID_AVD_HOME"
           adb start-server
-          "$ANDROID_HOME/emulator/emulator" -avd TiffinTest -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none > emulator.log 2>&1 &
+          "$ANDROID_HOME/emulator/emulator" -avd TiffinTest -partition-size 1536 -no-window -no-snapshot -noaudio -no-boot-anim -gpu swiftshader_indirect -camera-back none > emulator.log 2>&1 &
           trap 'tail -30 emulator.log; timeout 8 adb logcat -d -b crash | tail -80; timeout 6 adb exec-out screencap -p > failure.png; timeout 6 adb pull /sdcard/tiffin-window.xml .; timeout 10 adb pull /sdcard/tiffin-flow.mp4 .' ERR
           emulator_pid=$!
           for i in {1..90}; do
