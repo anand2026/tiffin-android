@@ -1,6 +1,8 @@
 package dev.tiffin.app
 
 import android.app.Application
+import androidx.compose.foundation.layout.*
+import androidx.compose.ui.Modifier
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.*
@@ -40,7 +42,7 @@ class MainActivity : ComponentActivity() {
             val actions = model.presenter
             val screen = actions.screens.collectAsStateWithLifecycle().value
             BackHandler(screen.offer != null || screen.selected != null) { actions.back() }
-            Tiffin(screen, actions)
+            Box(Modifier.safeDrawingPadding()) { Tiffin(screen, actions) }
         }
     }
 }
