@@ -19,6 +19,9 @@ jobs:
           java-version: '17'
       - name: Install Android 13 system image in parallel
         run: |
+          # Free unused toolchains on this disposable hosted runner before creating the AVD.
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
+          df -h "$HOME"
           sudo chown "$(id -un)" /dev/kvm
           test -w /dev/kvm
           ( "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'emulator' 'system-images;android-33;google_apis;x86_64' > sdk.log 2>&1 && touch sdk.ready || touch sdk.failed ) </dev/null >/dev/null 2>&1 &
