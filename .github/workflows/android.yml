@@ -22,6 +22,7 @@ jobs:
           # Free unused toolchains on this disposable hosted runner before creating the AVD.
           sudo rm -rf /usr/share/dotnet /usr/local/lib/android/sdk/ndk /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL
           df -h "$HOME"
+          echo "ANDROID_USER_HOME=$HOME/.android" >> "$GITHUB_ENV"
           sudo chown "$(id -un)" /dev/kvm
           test -w /dev/kvm
           ( "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" 'emulator' 'system-images;android-33;google_apis;x86_64' > sdk.log 2>&1 && touch sdk.ready || touch sdk.failed ) </dev/null >/dev/null 2>&1 &
@@ -96,6 +97,8 @@ jobs:
           assert old != adb('shell','pidof',pkg).strip()
           print('Paid detail restored after process death')
           PY
+          # Isolate instrumentation from the paid account on this disposable AVD.
+          adb uninstall dev.tiffin.app
           ./gradlew connectedDebugAndroidTest --console=plain
       - uses: actions/upload-artifact@v4
         if: always()
