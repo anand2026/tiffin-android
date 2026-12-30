@@ -12,7 +12,7 @@
 
 Android Studio built and installed the debug app on a Pixel 9 Pro XL emulator running Android 16 (API 36). The connected TiffinFlowTest passed on 30 December 2026. It recreated the activity during the first two launches, opened the automatic offer on launch three, recreated and dismissed it, opened Meera’s Rasoi, subscribed and bought the simulated trial. Palak paneer remained visible after recreation. A new activity showed PLUS ACTIVE and the full menu without a paywall or Subscribe button.
 
-Logcat showed THIRD_LAUNCH and SUBSCRIBE as distinct triggers and a single PURCHASE_SAVED event. The universal debug APK passed signature and alignment checks. Its kitchen asset matched the source byte for byte. The emulator used the ARM64 debug build. Activity recreation and the separate JVM restart check do not exercise an Android OS process kill or force-stop. Those checks are described below.
+Logcat showed THIRD_LAUNCH and SUBSCRIBE as distinct triggers and a single PURCHASE_SAVED event. The universal debug APK passed signature and alignment checks. Its kitchen asset matched the source byte for byte. The emulator used the ARM64 debug build. Activity recreation and the separate JVM restart check do not exercise an Android OS process kill or force-stop. GitHub Actions [run 8](https://github.com/anand2026/tiffin-android/actions/runs/52644745147) separately verified both on Android 13. The third launch showed the offer, the simulated purchase survived force-stop, and the selected kitchen still showed Palak paneer when Android restored the task after a confirmed process kill. The later instrumentation install in that run failed because the two build steps used different debug signing keys.
 
 ## Reproduction and additional checks
 
